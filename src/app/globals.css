@@ -182,3 +182,38 @@
     animation: none;
   }
 }
+
+/* ── Proposition 2 (inspiration opalhaus) ── */
+@keyframes v2-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+.v2-blur-in {
+  animation: v2-blur-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes v2-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.v2-marquee {
+  animation: v2-marquee 28s linear infinite;
+}
+.v2-marquee-reverse {
+  animation: v2-marquee 32s linear infinite reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-blur-in,
+  .v2-marquee,
+  .v2-marquee-reverse {
+    animation: none;
+  }
+}

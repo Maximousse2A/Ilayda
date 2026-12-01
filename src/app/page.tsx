@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Header } from "@/components/site/header";
 import { Reveal } from "@/components/site/reveal";
+import { VersionSwitch } from "@/components/site/version-switch";
 import { artist, artworks, navLinks, workshops } from "@/lib/content";
 
 const contactHref = artist.email ? `mailto:${artist.email}` : artist.instagramUrl;
@@ -18,6 +19,7 @@ export default function Home() {
         <CallToAction />
       </main>
       <Footer />
+      <VersionSwitch current={1} />
     </>
   );
 }
