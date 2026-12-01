@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useScene } from "@/components/v3/chrome";
 import { cn } from "@/lib/utils";
 
 const N = 3; // 3 × 3 morceaux
@@ -26,6 +27,7 @@ const scatter = [
 ];
 
 export function Puzzle({ onDone, onClose }: { onDone: () => void; onClose: () => void }) {
+  const { t } = useScene();
   const [pieces, setPieces] = useState<Piece[]>(() =>
     Array.from({ length: N * N }, (_, id) => ({ id, x: scatter[id][0], y: scatter[id][1], placed: false })),
   );
@@ -108,10 +110,10 @@ export function Puzzle({ onDone, onClose }: { onDone: () => void; onClose: () =>
       </div>
 
       <p className="v3-hand relative mt-2 rounded-md bg-[#fdfaf3] px-4 py-1 text-center text-2xl ring-2 ring-[#1d1d1b] md:mt-10">
-        {done ? "Bravo, la toile est complète !" : "Faites glisser les morceaux pour reconstituer la toile."}
+        {done ? t("Bravo, la toile est complète !", "Well done, the painting is complete!") : t("Faites glisser les morceaux pour reconstituer la toile.", "Drag the scattered pieces back into the painting.")}
       </p>
       <button type="button" onClick={onClose} className="v3-hand relative mt-3 mb-16 cursor-pointer rounded-md bg-[#fdfaf3] px-4 text-xl ring-2 ring-[#1d1d1b] hover:bg-[#ffe39a]">
-        {done ? "Retourner dans l'atelier" : "Laisser pour plus tard"}
+        {done ? t("Retourner dans la maison", "Back to the house") : t("Laisser pour plus tard", "Leave for now")}
       </button>
     </div>
   );

@@ -290,3 +290,19 @@
 .fade-in { animation: fade-in 0.7s ease-out both; }
 @keyframes v3-letter { from { transform: translateY(55%); } to { transform: none; } }
 @keyframes v3-flap { from { transform: perspective(800px) rotateX(180deg); } to { transform: none; } }
+@keyframes v3-wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(10deg); } }
+.v3-wave { animation: v3-wave 0.8s ease-in-out 3; transform-box: view-box; }
+@keyframes v3-breathe { 50% { transform: scaleY(1.012); } }
+.v3-breathe { animation: v3-breathe 3.2s ease-in-out infinite; }
+@keyframes v3-hop { 0%, 70%, 100% { transform: translate(0, 0); } 75% { transform: translate(-6px, -14px); } 80% { transform: translate(-12px, 0); } 85% { transform: translate(-18px, -10px); } 90% { transform: translate(-24px, 0); } }
+.v3-hop { animation: v3-hop 9s ease-in-out infinite alternate; }
+@keyframes v3-drift { from { transform: translateX(-20vw); } to { transform: translateX(110vw); } }
+.v3-drift { animation: v3-drift 42s linear infinite; }
+@keyframes v3-steam { 0% { transform: translateY(0) scale(0.8); opacity: 0; } 30% { opacity: 0.9; } 100% { transform: translateY(-60px) scale(1.4); opacity: 0; } }
+.v3-steam { animation: v3-steam 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes v3-flame { 50% { transform: scale(1.08, 0.92) rotate(3deg); } }
+.v3-flame { animation: v3-flame 0.5s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
+@media (prefers-reduced-motion: reduce) {
+  .v3-wave, .v3-breathe, .v3-hop, .v3-drift, .v3-steam, .v3-flame { animation: none; }
+}
+@keyframes v3-ring { 0% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } 100% { transform: rotate(-4deg); } }

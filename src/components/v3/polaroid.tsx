@@ -10,6 +10,9 @@ const chapters = [
   {
     n: "01",
     title: "L'atelier",
+    titleEn: "The studio",
+    leftEn: "This is my studio, in Paris.",
+    rightEn: "A place where paint is allowed to run, overflow and make mistakes.",
     img: "/ilayda/portrait-atelier.jpg",
     pos: "50% 30%",
     left: "Ici, c'est mon atelier, à Paris.",
@@ -18,6 +21,9 @@ const chapters = [
   {
     n: "02",
     title: "İlayda",
+    titleEn: "İlayda",
+    leftEn: "I'm İlayda.",
+    rightEn: "I've always painted, and I trained in art therapy to share what painting gives me.",
     img: "/ilayda/portrait-bougie.jpg",
     pos: "50% 25%",
     left: "Moi, c'est İlayda.",
@@ -26,6 +32,9 @@ const chapters = [
   {
     n: "03",
     title: "Le geste",
+    titleEn: "The gesture",
+    leftEn: "I mix my colours, then I pour them.",
+    rightEn: "I tilt the canvas and watch where they go. I'm never fully in control.",
     img: "/ilayda/oeuvre-jaune-vert-mur.jpg",
     pos: "50% 60%",
     left: "Je prépare mes couleurs, puis je les verse.",
@@ -34,6 +43,9 @@ const chapters = [
   {
     n: "04",
     title: "La matière",
+    titleEn: "The matter",
+    leftEn: "What stays is a trace.",
+    rightEn: "A memory, a feeling in the body, something I couldn't say with words.",
     img: "/ilayda/oeuvre-bleu-orange.jpg",
     pos: "50% 50%",
     left: "Ce qui reste, c'est une trace.",
@@ -42,6 +54,9 @@ const chapters = [
   {
     n: "05",
     title: "Venir peindre",
+    titleEn: "Come and paint",
+    leftEn: "My studio is yours too.",
+    rightEn: "Come and try, no experience needed. We paint together, at your pace.",
     img: "/ilayda/oeuvre-bleu-blanc.jpg",
     pos: "50% 50%",
     left: "Mon atelier est aussi le vôtre.",
@@ -50,6 +65,7 @@ const chapters = [
 ];
 
 function Camera({ onShoot, flash }: { onShoot: () => void; flash: boolean }) {
+  const { t } = useScene();
   return (
     <div className="relative z-10 mx-auto w-[min(78vw,340px)]">
       <svg viewBox="0 0 340 170" className="w-full drop-shadow-[4px_4px_0_#1d1d1b]">
@@ -69,12 +85,12 @@ function Camera({ onShoot, flash }: { onShoot: () => void; flash: boolean }) {
       </svg>
       <button
         type="button"
-        aria-label="Déclencheur : photo suivante"
+        aria-label="Shutter"
         onClick={onShoot}
         className="group absolute top-[38%] right-[8%] h-[26%] w-[22%] cursor-pointer"
       >
         <span className="v3-hand absolute -top-10 left-1/2 -translate-x-1/2 rounded-full bg-[#fdfaf3] px-2 text-lg whitespace-nowrap ring-2 ring-[#1d1d1b] transition-transform group-hover:-translate-y-1">
-          clic !
+          {t("clic !", "click!")}
         </span>
       </button>
       {flash && <span aria-hidden className="pointer-events-none fixed inset-0 z-50 animate-[ping_0.4s_ease-out_1] bg-white/80" />}
@@ -87,7 +103,7 @@ export function PolaroidStory() {
   const [flash, setFlash] = useState(false);
   const [end, setEnd] = useState(false);
   const lock = useRef(false);
-  const { setDarkHeader } = useScene();
+  const { setDarkHeader, t } = useScene();
   useEffect(() => setDarkHeader(end), [end, setDarkHeader]);
   const ch = chapters[i];
 
@@ -122,8 +138,8 @@ export function PolaroidStory() {
     return (
       <section className="relative flex min-h-svh flex-col bg-[#1f3fbf] text-[#fdfaf3]">
         <div className="flex flex-1 flex-col items-center justify-center px-5 pt-24 pb-10">
-          <p className="v3-hand text-4xl md:text-5xl">La suite</p>
-          <p className="v3-hand mt-1 text-xl opacity-80 md:text-2xl">l&apos;atelier continue de grandir</p>
+          <p className="v3-hand text-4xl md:text-5xl">{t("La suite", "What's next")}</p>
+          <p className="v3-hand mt-1 text-xl opacity-80 md:text-2xl">{t("l'atelier continue de grandir", "the studio keeps growing")}</p>
           <div className="relative mt-10 h-[46svh] w-full max-w-3xl">
             {chapters.map((c, k) => (
               <div
@@ -139,24 +155,24 @@ export function PolaroidStory() {
                     <Image src={c.img} alt="" fill sizes="210px" className="object-cover" style={{ objectPosition: c.pos }} />
                   </div>
                   <span className="v3-hand absolute bottom-1 left-2 text-lg text-[#1d1d1b]">
-                    {c.n} · {c.title}
+                    {c.n} · {t(c.title, c.titleEn)}
                   </span>
                 </div>
               </div>
             ))}
           </div>
           <p className="v3-hand mt-8 max-w-xl text-center text-2xl md:text-3xl">
-            De nouvelles{" "}
-            <span className="rounded-[50%] px-2 ring-2 ring-[#fdfaf3]/80">toiles</span> et de nouveaux{" "}
-            <span className="rounded-[50%] px-2 ring-2 ring-[#fdfaf3]/80">ateliers</span> arrivent ici, petit à petit.
+            {t("De nouvelles", "New")}{" "}
+            <span className="rounded-[50%] px-2 ring-2 ring-[#fdfaf3]/80">{t("toiles", "paintings")}</span> {t("et de nouveaux", "and new")}{" "}
+            <span className="rounded-[50%] px-2 ring-2 ring-[#fdfaf3]/80">{t("ateliers", "workshops")}</span> {t("arrivent ici, petit à petit.", "will slowly find their way here.")}
           </p>
         </div>
         <div className="v3-hand flex items-center justify-between border-t-2 border-[#fdfaf3]/30 bg-[#fdfaf3] px-5 py-5 text-2xl text-[#1d1d1b] md:px-10 md:text-[28px]">
-          <CurtainLink href="/proposition-3/atelier" className="cursor-pointer hover:underline">
-            Visiter l&apos;atelier
+          <CurtainLink href="/proposition-3/maison" className="cursor-pointer hover:underline">
+            {t("Visiter la maison", "Visit the house")}
           </CurtainLink>
           <CurtainLink href="/proposition-3/galerie" className="cursor-pointer hover:underline">
-            Entrer dans la galerie →
+            {t("Entrer dans la galerie →", "Enter the gallery →")}
           </CurtainLink>
         </div>
       </section>
@@ -180,10 +196,10 @@ export function PolaroidStory() {
       {/* Notes manuscrites de part et d'autre */}
       <div key={`notes-${ch.n}`} className="pointer-events-none mt-6 grid w-full max-w-5xl gap-4 md:absolute md:top-1/2 md:mt-0 md:grid-cols-[1fr_340px_1fr] md:gap-0">
         <HandNote className="md:col-start-1 md:max-w-[260px] md:justify-self-end md:pr-6 md:text-right" arrow="up-right" delay={1600}>
-          {ch.left}
+          {t(ch.left, ch.leftEn)}
         </HandNote>
         <HandNote className="md:col-start-3 md:max-w-[300px] md:pl-6" arrow="down-left" delay={2300}>
-          {ch.right}
+          {t(ch.right, ch.rightEn)}
         </HandNote>
       </div>
 
@@ -191,10 +207,10 @@ export function PolaroidStory() {
         <span>{ch.n}</span>
         {i === chapters.length - 1 && (
           <button type="button" onClick={() => setEnd(true)} className="cursor-pointer text-xl opacity-80 hover:opacity-100">
-            ↓ ( la suite )
+            ↓ ( {t("la suite", "scroll")} )
           </button>
         )}
-        <span className={cn(i === chapters.length - 1 && "max-md:hidden")}>{ch.title}</span>
+        <span className={cn(i === chapters.length - 1 && "max-md:hidden")}>{t(ch.title, ch.titleEn)}</span>
       </div>
     </section>
   );
